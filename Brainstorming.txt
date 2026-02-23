@@ -1,0 +1,5 @@
+Brainstorming
+- Change the stack from electron to java script, react, and tailwind.
+- Host it on google cloud.
+- Do the updates the client has asked for
+- Finish the project within this week.
