@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Work Orders - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>How do you want to search?</h2>
+
+  <!-- Search by VIN -->
+  <h3>By VIN</h3>
+  <input
+    type="text"
+    id="vinInput"
+    placeholder="Enter VIN"
+    autocomplete="off"
+  />
+  <button id="vinSearchBtn" type="button">Search</button>
+  <p id="vinError" style="display:none;"></p>
+
+  <!-- Search by Plate Number -->
+  <h3>By Plate Number</h3>
+  <input
+    type="text"
+    id="plateInput"
+    placeholder="Enter Plate Number"
+    autocomplete="off"
+  />
+  <button id="plateSearchBtn" type="button">Search</button>
+  <p id="plateError" style="display:none;"></p>
+
+  <script type="module" src="workOrderSearch.js"></script>
+
+</body>
+</html>
