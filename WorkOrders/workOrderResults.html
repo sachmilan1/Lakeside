@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Work Order Results</title>
+</head>
+<body>
+
+  <h2>Select a Work Order</h2>
+
+  <!-- Date buttons will be dynamically created here by JS -->
+  <div id="dateButtonsContainer"></div>
+
+  <!-- Work order details will appear here after clicking a date button -->
+  <div id="workOrderDetails" style="display:none;">
+    <hr />
+    <p><strong>Description:</strong> <span id="detailDescription"></span></p>
+    <p><strong>VIN:</strong> <span id="detailVin"></span></p>
+    <p><strong>Plate Number:</strong> <span id="detailPlateNumber"></span></p>
+    <p><strong>Date:</strong> <span id="detailDate"></span></p>
+    <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+    <p><strong>KMs / Hours:</strong> <span id="detailKmsorHours"></span></p>
+    <p><strong>Problem:</strong> <span id="detailProblem"></span></p>
+    <p><strong>Repair:</strong> <span id="detailRepair"></span></p>
+    <p><strong>Completed By:</strong> <span id="detailCompletedBy"></span></p>
+  </div>
+
+  <a href="workOrderMain.html">Back to Search</a>
+
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="workOrderResults.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inventory Search</title>
+</head>
+<body>
+
+  <h2>How would you like to search?</h2>
+
+  <div id="searchByName">
+    <h3>By Name</h3>
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Enter Name"
+      autocomplete="off"
+    />
+    <button id="nameSearchBtn" type="button">Search</button>
+    <p id="nameError" style="display:none;"></p>
+  </div>
+
+  <div id="searchByPartNumber">
+    <h3>By Part Number</h3>
+    <input
+      type="text"
+      id="partNumberInput"
+      placeholder="Enter Part Number"
+      autocomplete="off"
+    />
+    <button id="partNumberSearchBtn" type="button">Search</button>
+    <p id="partNumberError" style="display:none;"></p>
+  </div>
+
+  <a href="inventoryMain.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="inventorySearch.js"></script>
+
+</body>
+</html>
