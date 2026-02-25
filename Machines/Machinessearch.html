@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Machine - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>How would you like to search?</h2>
+
+  <div id="searchByVin">
+    <h3>By VIN / Serial Number</h3>
+    <input
+      type="text"
+      id="vinInput"
+      placeholder="Enter VIN or Serial Number"
+      autocomplete="off"
+    />
+    <button id="vinSearchBtn" type="button">Search</button>
+    <p id="vinError" style="display:none;"></p>
+  </div>
+
+  <div id="searchByPlate">
+    <h3>By Plate Number</h3>
+    <input
+      type="text"
+      id="plateInput"
+      placeholder="Enter Plate Number"
+      autocomplete="off"
+    />
+    <button id="plateSearchBtn" type="button">Search</button>
+    <p id="plateError" style="display:none;"></p>
+  </div>
+
+  <a href="machines.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="machinesSearch.js"></script>
+
+</body>
+</html>
