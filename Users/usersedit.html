@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit User - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>Edit User</h2>
+
+  <label for="nameInput">Name</label>
+  <input
+    type="text"
+    id="nameInput"
+    placeholder="Enter Name"
+    autocomplete="off"
+  />
+
+  <label for="userIdInput">PIN (User ID)</label>
+  <input
+    type="password"
+    id="userIdInput"
+    placeholder="Enter PIN"
+    maxlength="6"
+    autocomplete="off"
+    inputmode="numeric"
+  />
+
+  <label for="phoneNumberInput">Phone Number</label>
+  <input
+    type="text"
+    id="phoneNumberInput"
+    placeholder="Enter Phone Number"
+    autocomplete="off"
+    inputmode="numeric"
+  />
+
+  <label for="occupationInput">Occupation</label>
+  <input
+    type="text"
+    id="occupationInput"
+    placeholder="Enter Occupation"
+    autocomplete="off"
+  />
+
+  <label for="webAccessSelect">Web Access</label>
+  <select id="webAccessSelect">
+    <option value="">-- Select --</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+  </select>
+
+  <label for="canEditSelect">Can Edit</label>
+  <select id="canEditSelect">
+    <option value="">-- Select --</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+  </select>
+
+  <label for="canSeeSelect">Can See</label>
+  <select id="canSeeSelect">
+    <option value="">-- Select --</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+  </select>
+
+  <br />
+  <button id="saveBtn"   type="button">Save Changes</button>
+  <button id="deleteBtn" type="button">Delete User</button>
+
+  <p id="successMsg" style="display:none;">User updated successfully.</p>
+  <p id="errorMsg"   style="display:none;"></p>
+
+  <a href="usersMain.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="usersEdit.js"></script>
+
+</body>
+</html>

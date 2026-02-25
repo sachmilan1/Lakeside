@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Users - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>How would you like to search?</h2>
+
+  <div id="searchByName">
+    <h3>By Name</h3>
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Enter Name"
+      autocomplete="off"
+    />
+    <button id="nameSearchBtn" type="button">Search</button>
+    <p id="nameError" style="display:none;"></p>
+  </div>
+
+  <div id="searchByPin">
+    <h3>By PIN</h3>
+    <input
+      type="password"
+      id="pinInput"
+      placeholder="Enter PIN"
+      maxlength="6"
+      autocomplete="off"
+      inputmode="numeric"
+    />
+    <button id="pinSearchBtn" type="button">Search</button>
+    <p id="pinError" style="display:none;"></p>
+  </div>
+
+  <a href="usersMain.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="usersSearch.js"></script>
+
+</body>
+</html>
