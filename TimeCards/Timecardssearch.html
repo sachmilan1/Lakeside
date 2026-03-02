@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Time Cards</title>
+</head>
+<body>
+
+  <h2>Search Time Card by User</h2>
+
+  <label for="userIdInput">User ID</label>
+  <input
+    type="text"
+    id="userIdInput"
+    placeholder="Enter User ID"
+    autocomplete="off"
+  />
+
+  <label for="weekPicker">Select Week (pick any day in that week)</label>
+  <input type="date" id="weekPicker" />
+
+  <button id="searchBtn" type="button">Search</button>
+
+  <p id="weekLabel"></p>
+
+  <div id="cardContainer"></div>
+
+  <p id="errorMsg" style="display:none;"></p>
+
+  <a href="timeCards.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="timeCardsSearch.js"></script>
+
+</body>
+</html>
