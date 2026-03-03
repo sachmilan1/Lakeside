@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Old Receipts - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>Delete Old Receipts</h2>
+
+  <p>Select a cutoff date. All receipt weeks that started <strong>before</strong> this date will be permanently deleted — including all photos from Firebase Storage.</p>
+
+  <label for="cutoffPicker">Delete all receipts before</label>
+  <input type="date" id="cutoffPicker" />
+
+  <br /><br />
+  <button id="previewBtn" type="button">Preview What Will Be Deleted</button>
+
+  <div id="previewContainer"></div>
+
+  <button id="deleteBtn" type="button" style="display:none;">Confirm Delete</button>
+
+  <p id="successMsg" style="display:none;"></p>
+  <p id="errorMsg"   style="display:none;"></p>
+
+  <a href="receipts.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="Receiptsdelete.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Receipts - Lakeside Management Suite</title>
+</head>
+<body>
+
+  <h2>Search Receipts</h2>
+  <p>How would you like to search?</p>
+
+  <div>
+    <h3>By User Name</h3>
+    <input type="text" id="userNameInput" placeholder="Enter User Name" autocomplete="off" />
+    <button id="userNameBtn" type="button">Search</button>
+    <p id="userNameError" style="display:none;"></p>
+  </div>
+
+  <div>
+    <h3>By PO Number</h3>
+    <input type="text" id="poNumberInput" placeholder="e.g. PO-12345" autocomplete="off" />
+    <button id="poNumberBtn" type="button">Search</button>
+    <p id="poNumberError" style="display:none;"></p>
+  </div>
+
+  <div id="resultsContainer" style="display:none;"></div>
+
+  <a href="receipts.html">Back</a>
+  <a href="../LandingPage/mainPage.html">Home</a>
+
+  <script type="module" src="receiptsSearch.js"></script>
+
+</body>
+</html>
