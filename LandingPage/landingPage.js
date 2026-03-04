@@ -72,10 +72,15 @@ async function handleLogin() {
 
 function showError(message) {
   errorMsg.textContent = message;
-  errorMsg.style.display = "block";
+  errorMsg.classList.remove('hidden');
+  console.log("errorMsg classes:", errorMsg.className); // ADD THIS
+  console.log("errorMsg display:", window.getComputedStyle(errorMsg).display); // ADD THIS
 }
 
 function resetButton() {
   btn.disabled = false;
   btn.textContent = "Get Started";
+  pinInput.value = '';        // clear the PIN field after wrong attempt
+  pinInput.focus();           // put cursor back in input
+  errorMsg.classList.add('hidden');
 }

@@ -1,0 +1,9 @@
+@tailwind base;
+/*Every browser has slightly different default styles.
+ Without it the app looks slightly different depending on who opens it.  */
+
+@tailwind components;
+/* For resuable components */
+
+@tailwind utilities;
+/* For actual classes */

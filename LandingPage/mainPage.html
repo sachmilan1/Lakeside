@@ -4,32 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden relative">
+  <div class="absolute inset-0 bg-cover bg-center"
+      style="background-image: url('../styles/images/newLanding.jpg');">
 
-  <h1>Lakeside Management Suite</h1>
+    <div class="absolute inset-0 bg-black/60">
+      <!-- To blacken the background image -->
+    </div>
 
-  <nav id="mainNav">
-    <a href="../Receipts/receipts.html">
-      <button type="button">Receipts</button>
-    </a>
-    <a href="../TimeCards/timeCards.html">
-      <button type="button">Time Cards</button>
-    </a>
-    <a href="../WorkOrders/workOrderMain.html">
-      <button type="button">Work Orders</button>
-    </a>
-    <a href="../Inventory/inventoryMain.html">
-      <button type="button">Inventory</button>
-    </a>
-    <a href="../Machines/machines.html">
-      <button type="button">Machines</button>
-    </a>
-    <a href="../Users/usersMain.html">
-      <button type="button">Users</button>
-    </a>
-  </nav>
 
+      <div class="w-full relative z-10 h-screen flex items-center justify-center">
+        <!-- Z-10 means the more the object looks closer to us, like z axis -->
+        <!-- This div will keep the blurry portion to the center, if
+             if we add these classes in the child div straight, the whole screen will get blurred -->
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 
+                rounded-2xl p-5
+                 w-full justify-items-center max-w-3/4">
+
+          <div class="flex items-center gap-4">
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/receipts.html'">Receipts</button>
+        
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/timeCards.html'">Time Cards</button>
+          
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/workOrderMain.html'">Work Orders</button>
+          
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/inventoryMain.html'">Inventory</button>
+          
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/machines.html'">Machines</button>
+          
+            <button class="w-40 bg-red-600 rounded-lg px-6 py-2 text-white shrink-0" type="button" onclick="location.href='../Receipts/usersMain.html'">Users</button>
+          </div>
+        </div>
+      </div>
+  <div>
 
 </body>
 </html>

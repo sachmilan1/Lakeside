@@ -1,0 +1,32 @@
+{
+  "name": "lakeside-management-operation",
+  "version": "1.0.0",
+  "main": "index.js",
+
+  "comments":{
+    "//":"build.css->  One-time build. Scans your files, generates final CSS, saves it to styles/output.css. I will run this before deplyoing it to production ",
+    "//":"Every time you add a new Tailwind class to any HTML file and save, it automatically rebuilds the CSS. We don't have to run a command every time you change something"
+  },
+  "scripts": {
+    
+    "build:css": "tailwindcss -i ./input.css -o ./styles/css/output.css",
+    "watch:css": "tailwindcss -i ./input.css -o ./styles/css/output.css --watch",
+
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sachmilan1/Lakeside-Management-Operation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sachmilan1/Lakeside-Management-Operation/issues"
+  },
+  "homepage": "https://github.com/sachmilan1/Lakeside-Management-Operation#readme",
+  "description": "",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
