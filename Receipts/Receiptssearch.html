@@ -4,31 +4,118 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Search Receipts - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden relative">
 
-  <h2>Search Receipts</h2>
-  <p>How would you like to search?</p>
-
-  <div>
-    <h3>By User Name</h3>
-    <input type="text" id="userNameInput" placeholder="Enter User Name" autocomplete="off" />
-    <button id="userNameBtn" type="button">Search</button>
-    <p id="userNameError" style="display:none;"></p>
+  <!-- Background Image -->
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('../styles/images/newLanding.jpg');">
   </div>
 
-  <div>
-    <h3>By PO Number</h3>
-    <input type="text" id="poNumberInput" placeholder="e.g. PO-12345" autocomplete="off" />
-    <button id="poNumberBtn" type="button">Search</button>
-    <p id="poNumberError" style="display:none;"></p>
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <!-- Main Container -->
+  <div class="absolute flex z-10 inset-0">
+
+    <!-- Sidebar -->
+    <div id="sidebar-placeholder"></div>
+
+    <!-- Content Area -->
+    <div class="flex-1 flex flex-col pl-8 pr-8">
+
+      <!-- Top Navigation Links -->
+      <div class="flex gap-4 border-b border-white pb-2">
+      
+          <a href="receiptsAll.html" 
+             class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
+            See All
+          </a>
+          
+          <a href="receiptsSearch.html" 
+             class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
+            Search
+          </a>
+          
+          <a href="receiptsDelete.html" 
+             class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
+            Delete Old Records
+          </a>
+        
+      </div>
+
+      <!-- Main Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-8 text-white">
+
+        <h2 class="text-3xl font-bold mb-2">Search Receipts</h2>
+        <p class="text-blue-300 mb-8">How would you like to search?</p>
+
+        <!-- Search Options Container - LIMITED WIDTH -->
+        <div class="space-y-8 max-w-md">
+                              
+
+          <!-- Search by User Name -->
+          <div>
+            <h3 class="text-xl font-semibold mb-3">By User Name</h3>
+            <div class="flex flex-col gap-3 items-start">
+                                     
+              <input 
+                type="text" 
+                id="userNameInput" 
+                placeholder="Enter User Name" 
+                autocomplete="off"
+                class="w-80 px-4 py-2 rounded bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      
+              />
+              <button 
+                id="userNameBtn" 
+                type="button"
+                class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
+                Search by User
+              </button>
+              <p id="userNameError" class="text-red-400 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Search by PO Number -->
+          <div>
+            <h3 class="text-xl font-semibold mb-3">By PO Number</h3>
+            <div class="flex flex-col gap-3 items-start">
+                                      
+              <input 
+                type="text" 
+                id="poNumberInput" 
+                placeholder="e.g. PO-12345" 
+                autocomplete="off"
+                class="w-80 px-4 py-2 rounded bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      
+              />
+              <button 
+                id="poNumberBtn" 
+                type="button"
+                class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
+                Search by PO
+              </button>
+              <p id="poNumberError" class="text-red-400 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Results Container -->
+          <div id="resultsContainer" class="hidden mt-8">
+            <!-- Search results will appear here -->
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
   </div>
 
-  <div id="resultsContainer" style="display:none;"></div>
-
-  <a href="receipts.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
-
+  <!-- The top script tag is for the sidebar html -->
+  <script src="../sidebar.js"></script>
   <script type="module" src="receiptsSearch.js"></script>
 
 </body>
