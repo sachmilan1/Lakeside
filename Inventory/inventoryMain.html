@@ -4,19 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Inventory - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden relative">
 
-  <h2>Inventory</h2>
+  <div class="absolute inset-0 bg-cover bg-center"
+       style="background-image: url('../styles/images/newLanding.jpg');"></div>
 
-  <a href="inventoryList.html?type=Electrical">Electrical</a>
-  <a href="inventoryList.html?type=Filters">Filters</a>
-  <a href="inventoryList.html?type=OilAndLube">Oil & Lube</a>
-  <a href="inventoryList.html?type=ShopSupplies">Shop Supplies</a>
-  <a href="inventoryList.html?type=Miscellaneous">Miscellaneous</a>
-  <a href="inventorySearch.html">Search</a>
+  <div class="absolute inset-0 bg-black/60">
+  </div>
 
-  <a href="../LandingPage/mainPage.html">Home</a>
+  <div class="absolute flex z-10 inset-0">
 
+    <!-- for side bar -->
+    <div class="w-64 bg-gray-900/90 backdrop-blur-sm p-6 min-h-screen text-white">
+      <h1 class="text-xl font-bold mb-6 pb-6 border-b border-white/20">
+        Lakeside Suite
+      </h1>
+
+      <nav class="space-y-2 h-screen">
+        <!-- space-y-2 adds apce between the children of the parent -->
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-gray-800/50 hover:bg-white/10 transition"
+          type="button" 
+          onclick="location.href='../Receipts/receipts.html'">
+          Receipts
+        </button>
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-gray-800/50 hover:bg-white/10 transition"
+          type="button" 
+          onclick="location.href='../TimeCards/timeCards.html'">
+          Time Cards
+        </button>
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-gray-800/50 hover:bg-white/10 transition"
+          type="button" 
+          onclick="location.href='../WorkOrders/workOrderMain.html'">
+          Work Orders
+        </button>
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-red-600 hover:bg-red-900 transition font-medium"
+          type="button" 
+          onclick="location.href='../Inventory/inventoryMain.html'">
+          Inventory
+        </button>
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-gray-800/50 hover:bg-white/10 transition"
+          type="button" 
+          onclick="location.href='../Machines/machines.html'">
+          Machines
+        </button>
+
+        <button 
+          class="w-full text-left px-4 py-3 rounded bg-gray-800/50 hover:bg-white/10 transition"
+          type="button" 
+          onclick="location.href='../Users/usersMain.html'">
+          Users
+        </button>
+
+      </nav>
+    </div>  
+
+    <div class=" flex-1 p-8 text-white">
+      <h2 class="text-3xl font-bold mb-6">Inventory</h2>
+
+      <div class="space-y-3">
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventoryList.html?type=Electrical">Electrical</a>
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventoryList.html?type=Filters">Filters</a>
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventoryList.html?type=OilAndLube">Oil & Lube</a>
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventoryList.html?type=ShopSupplies">Shop Supplies</a>
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventoryList.html?type=Miscellaneous">Miscellaneous</a>
+        <a class="block text-blue-300 hover:text-blue-200 transition text-lg"  href="inventorySearch.html">Search</a>
+      </div>
+  </div>
+
+  </div>
 </body>
 </html>
