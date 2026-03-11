@@ -61,6 +61,14 @@ async function addMachine() {
       return;
     }
 
+    // ── Check if plate number already exists ──
+    const existingPlate = await getDocs(query(collection(db, "machines"), where("plateNumber", "==", plateNumber)));
+    if (!existingPlate.empty) {
+      showError("A machine with that plate number already exists.");
+      resetButton();
+      return;
+    }
+
     // ── Upload all photos and collect their URLs ──
     // We always use an array even for one photo — WHY:
     // If you store one photo as a string and multiple as an array, every

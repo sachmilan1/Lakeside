@@ -1,48 +1,91 @@
 import { db } from "../Services/FirebaseConfig.js";
-import { collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  collection, query, orderBy, limit, startAfter, getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-const container = document.getElementById("usersContainer");
-const errorMsg  = document.getElementById("errorMsg");
+const PAGE_SIZE   = 10;
+const tableBody   = document.getElementById("usersTableBody");
+const errorMsg    = document.getElementById("errorMsg");
+const prevBtn     = document.getElementById("prevBtn");
+const nextBtn     = document.getElementById("nextBtn");
 
-async function loadUsers() {
+// cursorStack[0] = undefined → page 1 (no startAfter)
+// Each Next push appends the last doc of the current page
+// Each Prev pop goes back to the previous cursor
+const cursorStack = [undefined];
+
+async function loadPage() {
+  tableBody.innerHTML = "";
+  errorMsg.classList.add("hidden");
+
   try {
+    const cursor = cursorStack[cursorStack.length - 1];
 
-    const q        = query(collection(db, "users"), orderBy("name"));
+    const q = cursor
+      ? query(collection(db, "users"), orderBy("name"), startAfter(cursor), limit(PAGE_SIZE))
+      : query(collection(db, "users"), orderBy("name"), limit(PAGE_SIZE));
+
     const snapshot = await getDocs(q);
 
-    if (snapshot.empty) {
-      errorMsg.style.display = "block";
+    if (snapshot.empty && cursorStack.length === 1) {
+      errorMsg.classList.remove("hidden");
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
       return;
     }
 
     snapshot.docs.forEach(function (doc) {
       const user = doc.data();
 
-      const div = document.createElement("div");
-      div.setAttribute("data-id", doc.id);
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-gray-50 transition-colors";
 
-      div.innerHTML = `
-        <p><strong>Name:</strong> ${user.name}</p>
-        <p><strong>User ID:</strong> ${user.UserId}</p>
-        <p><strong>Occupation:</strong> ${user.occupation || "N/A"}</p>
-        <p><strong>Web Access:</strong> ${user.webAccess || "N/A"}</p>
+      tr.innerHTML = `
+        <td class="px-4 py-3 text-gray-700">${user.name || "—"}</td>
+        <td class="px-4 py-3 text-gray-700">${user.occupation || "—"}</td>
+        <td class="px-4 py-3 text-gray-700">${user.webAccess || "—"}</td>
+        <td class="px-4 py-3 text-center">
+          <button
+            class="edit-btn bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+            data-id="${doc.id}"
+            data-user='${JSON.stringify(user)}'>
+            Edit
+          </button>
+        </td>
       `;
 
-      div.addEventListener("click", function () {
-        // Save both doc ID and full data — edit page reads from here, no extra Firestore read
-        sessionStorage.setItem("editUserId",   doc.id);
-        sessionStorage.setItem("editUserData", JSON.stringify(user));
-        window.location.href = "usersEdit.html";
-      });
-
-      container.appendChild(div);
+      tableBody.appendChild(tr);
     });
+
+    // ── Edit buttons ──
+    tableBody.querySelectorAll(".edit-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sessionStorage.setItem("editUserId",   btn.dataset.id);
+        sessionStorage.setItem("editUserData", btn.dataset.user);
+        window.location.href = "usersedit.html";
+      });
+    });
+
+    prevBtn.disabled = cursorStack.length <= 1;
+
+    const lastDoc = snapshot.docs[snapshot.docs.length - 1];
+    nextBtn.disabled = snapshot.docs.length < PAGE_SIZE;
+
+    nextBtn.onclick = function () {
+      cursorStack.push(lastDoc);
+      loadPage();
+    };
 
   } catch (error) {
     console.error(error);
     errorMsg.textContent = "Something went wrong. Please try again.";
-    errorMsg.style.display = "block";
+    errorMsg.classList.remove("hidden");
   }
 }
 
-loadUsers();
+prevBtn.addEventListener("click", function () {
+  cursorStack.pop();
+  loadPage();
+});
+
+loadPage();

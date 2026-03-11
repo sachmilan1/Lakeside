@@ -4,19 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>All Users - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>All Users</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <div id="usersContainer"></div>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <p id="errorMsg" style="display:none;">No users found.</p>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="usersall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="userssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="usersAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <a href="usersMain.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
-  <script type="module" src="usersAll.js"></script>
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">All Users</h2>
+
+      <p id="errorMsg" class="hidden text-red-500 mb-4">No users found.</p>
+
+      <div class="overflow-x-auto rounded-xl shadow">
+        <table class="min-w-full bg-white text-sm">
+          <thead class="bg-red-600 text-white">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold">Name</th>
+              <th class="px-4 py-3 text-left font-semibold">Occupation</th>
+              <th class="px-4 py-3 text-left font-semibold">Web Access</th>
+              <th class="px-4 py-3 text-center font-semibold">Edit</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody" class="divide-y divide-gray-200">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="prevBtn" disabled
+          class="px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700
+                 hover:bg-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+          &larr; Previous
+        </button>
+        <button id="nextBtn" disabled
+          class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+          Next &rarr;
+        </button>
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
+  <script type="module" src="usersall.js"></script>
 
 </body>
 </html>

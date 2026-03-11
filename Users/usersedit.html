@@ -4,77 +4,140 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Edit User - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>Edit User</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <label for="nameInput">Name</label>
-  <input
-    type="text"
-    id="nameInput"
-    placeholder="Enter Name"
-    autocomplete="off"
-  />
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <label for="userIdInput">PIN (User ID)</label>
-  <input
-    type="password"
-    id="userIdInput"
-    placeholder="Enter PIN"
-    maxlength="6"
-    autocomplete="off"
-    inputmode="numeric"
-  />
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="usersall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="userssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="usersAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <label for="phoneNumberInput">Phone Number</label>
-  <input
-    type="text"
-    id="phoneNumberInput"
-    placeholder="Enter Phone Number"
-    autocomplete="off"
-    inputmode="numeric"
-  />
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
-  <label for="occupationInput">Occupation</label>
-  <input
-    type="text"
-    id="occupationInput"
-    placeholder="Enter Occupation"
-    autocomplete="off"
-  />
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Edit User</h2>
 
-  <label for="webAccessSelect">Web Access</label>
-  <select id="webAccessSelect">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-  </select>
+      <!-- Form card -->
+      <div class="bg-white rounded-xl shadow p-6 mb-6 max-w-xl space-y-5">
 
-  <label for="canEditSelect">Can Edit</label>
-  <select id="canEditSelect">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-  </select>
+        <div class="flex flex-col gap-1">
+          <label for="nameInput" class="text-sm font-semibold text-gray-700">Name</label>
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter Name"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <label for="canSeeSelect">Can See</label>
-  <select id="canSeeSelect">
-    <option value="">-- Select --</option>
-    <option value="Yes">Yes</option>
-    <option value="No">No</option>
-  </select>
+        <div class="flex flex-col gap-1">
+          <label for="userIdInput" class="text-sm font-semibold text-gray-700">PIN (User ID)</label>
+          <input
+            type="password"
+            id="userIdInput"
+            placeholder="Enter PIN"
+            maxlength="6"
+            autocomplete="off"
+            inputmode="numeric"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <br />
-  <button id="saveBtn"   type="button">Save Changes</button>
-  <button id="deleteBtn" type="button">Delete User</button>
+        <div class="flex flex-col gap-1">
+          <label for="phoneNumberInput" class="text-sm font-semibold text-gray-700">Phone Number</label>
+          <input
+            type="text"
+            id="phoneNumberInput"
+            placeholder="Enter Phone Number"
+            autocomplete="off"
+            inputmode="numeric"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <p id="successMsg" style="display:none;">User updated successfully.</p>
-  <p id="errorMsg"   style="display:none;"></p>
+        <div class="flex flex-col gap-1">
+          <label for="occupationInput" class="text-sm font-semibold text-gray-700">Occupation</label>
+          <input
+            type="text"
+            id="occupationInput"
+            placeholder="Enter Occupation"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <a href="usersMain.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+        <div class="flex flex-col gap-1">
+          <label for="webAccessSelect" class="text-sm font-semibold text-gray-700">Web Access</label>
+          <select id="webAccessSelect"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500">
+            <option value="">-- Select --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
 
+        <div class="flex flex-col gap-1">
+          <label for="canEditSelect" class="text-sm font-semibold text-gray-700">Can Edit</label>
+          <select id="canEditSelect"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500">
+            <option value="">-- Select --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="canSeeSelect" class="text-sm font-semibold text-gray-700">Can See</label>
+          <select id="canSeeSelect"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500">
+            <option value="">-- Select --</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="flex gap-3">
+        <button id="saveBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Save Changes
+        </button>
+        <button id="deleteBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700
+                 hover:bg-gray-300 transition-colors">
+          Delete User
+        </button>
+      </div>
+
+      <p id="successMsg" class="hidden text-sm text-green-600 mt-4">User updated successfully.</p>
+      <p id="errorMsg"   class="hidden text-sm text-red-500 mt-4"></p>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="usersEdit.js"></script>
 
 </body>

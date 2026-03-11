@@ -4,40 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Search Users - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>How would you like to search?</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <div id="searchByName">
-    <h3>By Name</h3>
-    <input
-      type="text"
-      id="nameInput"
-      placeholder="Enter Name"
-      autocomplete="off"
-    />
-    <button id="nameSearchBtn" type="button">Search</button>
-    <p id="nameError" style="display:none;"></p>
-  </div>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <div id="searchByPin">
-    <h3>By PIN</h3>
-    <input
-      type="password"
-      id="pinInput"
-      placeholder="Enter PIN"
-      maxlength="6"
-      autocomplete="off"
-      inputmode="numeric"
-    />
-    <button id="pinSearchBtn" type="button">Search</button>
-    <p id="pinError" style="display:none;"></p>
-  </div>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="usersall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="userssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="usersAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <a href="usersMain.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Search</h2>
+
+      <!-- By Name -->
+      <div id="searchByName" class="bg-white rounded-xl shadow p-6 mb-6 max-w-xl space-y-3">
+        <h3 class="text-lg font-semibold text-gray-800">By Name</h3>
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="Enter Name"
+          autocomplete="off"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                 focus:outline-none focus:border-red-500"
+        />
+        <button id="nameSearchBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Search
+        </button>
+        <p id="nameError" class="hidden text-sm text-red-500"></p>
+      </div>
+
+      <!-- By PIN -->
+      <div id="searchByPin" class="bg-white rounded-xl shadow p-6 max-w-xl space-y-3">
+        <h3 class="text-lg font-semibold text-gray-800">By PIN</h3>
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="Enter PIN"
+          maxlength="6"
+          autocomplete="off"
+          inputmode="numeric"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                 focus:outline-none focus:border-red-500"
+        />
+        <button id="pinSearchBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Search
+        </button>
+        <p id="pinError" class="hidden text-sm text-red-500"></p>
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="usersSearch.js"></script>
 
 </body>

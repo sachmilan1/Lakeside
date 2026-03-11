@@ -4,38 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Search Machine - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>How would you like to search?</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <div id="searchByVin">
-    <h3>By VIN / Serial Number</h3>
-    <input
-      type="text"
-      id="vinInput"
-      placeholder="Enter VIN or Serial Number"
-      autocomplete="off"
-    />
-    <button id="vinSearchBtn" type="button">Search</button>
-    <p id="vinError" style="display:none;"></p>
-  </div>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <div id="searchByPlate">
-    <h3>By Plate Number</h3>
-    <input
-      type="text"
-      id="plateInput"
-      placeholder="Enter Plate Number"
-      autocomplete="off"
-    />
-    <button id="plateSearchBtn" type="button">Search</button>
-    <p id="plateError" style="display:none;"></p>
-  </div>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="Machinesall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Machinessearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="MachinesAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <a href="machines.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Search</h2>
+
+      <!-- By VIN -->
+      <div id="searchByVin" class="bg-white rounded-xl shadow p-6 mb-6 max-w-xl space-y-3">
+        <h3 class="text-lg font-semibold text-gray-800">By VIN / Serial Number</h3>
+        <input
+          type="text"
+          id="vinInput"
+          placeholder="Enter VIN or Serial Number"
+          autocomplete="off"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                 focus:outline-none focus:border-red-500"
+        />
+        <button id="vinSearchBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Search
+        </button>
+        <p id="vinError" class="hidden text-sm text-red-500"></p>
+      </div>
+
+      <!-- By Plate Number -->
+      <div id="searchByPlate" class="bg-white rounded-xl shadow p-6 max-w-xl space-y-3">
+        <h3 class="text-lg font-semibold text-gray-800">By Plate Number</h3>
+        <input
+          type="text"
+          id="plateInput"
+          placeholder="Enter Plate Number"
+          autocomplete="off"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                 focus:outline-none focus:border-red-500"
+        />
+        <button id="plateSearchBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Search
+        </button>
+        <p id="plateError" class="hidden text-sm text-red-500"></p>
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="machinesSearch.js"></script>
 
 </body>

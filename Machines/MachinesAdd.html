@@ -4,65 +4,111 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Add Machine - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>Add Machine</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <label for="vinInput">VIN / Serial Number</label>
-  <input
-    type="text"
-    id="vinInput"
-    placeholder="Enter VIN or Serial Number"
-    autocomplete="off"
-  />
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <label for="descriptionInput">Description</label>
-  <input
-    type="text"
-    id="descriptionInput"
-    placeholder="Enter Description"
-    autocomplete="off"
-  />
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="Machinesall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Machinessearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="MachinesAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <label for="plateNumberInput">Plate Number</label>
-  <input
-    type="text"
-    id="plateNumberInput"
-    placeholder="Enter Plate Number"
-    autocomplete="off"
-  />
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
-  <label for="locationInput">Location</label>
-  <input
-    type="text"
-    id="locationInput"
-    placeholder="Enter Location"
-    autocomplete="off"
-  />
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Add Machine</h2>
 
-  <!-- multiple attribute allows selecting more than one file at once -->
-  <label for="photoInput">Photos (optional)</label>
-  <input
-    type="file"
-    id="photoInput"
-    accept="image/*"
-    multiple
-  />
+      <!-- Form card -->
+      <div class="bg-white rounded-xl shadow p-6 mb-6 max-w-xl space-y-5">
 
-  <!-- previews of all selected photos will appear here -->
-  <div id="photoPreviewContainer"></div>
+        <div class="flex flex-col gap-1">
+          <label for="vinInput" class="text-sm font-semibold text-gray-700">VIN / Serial Number</label>
+          <input
+            type="text"
+            id="vinInput"
+            placeholder="Enter VIN or Serial Number"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <br />
-  <button id="addMachineBtn" type="button">Add Machine</button>
+        <div class="flex flex-col gap-1">
+          <label for="descriptionInput" class="text-sm font-semibold text-gray-700">Description</label>
+          <input
+            type="text"
+            id="descriptionInput"
+            placeholder="Enter Description"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <p id="uploadProgress" style="display:none;"></p>
-  <p id="successMsg"     style="display:none;">Machine added successfully.</p>
-  <p id="errorMsg"       style="display:none;"></p>
+        <div class="flex flex-col gap-1">
+          <label for="plateNumberInput" class="text-sm font-semibold text-gray-700">Plate Number</label>
+          <input
+            type="text"
+            id="plateNumberInput"
+            placeholder="Enter Plate Number"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
-  <a href="machines.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+        <div class="flex flex-col gap-1">
+          <label for="locationInput" class="text-sm font-semibold text-gray-700">Location</label>
+          <input
+            type="text"
+            id="locationInput"
+            placeholder="Enter Location"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
 
+        <div class="flex flex-col gap-1">
+          <label for="photoInput" class="text-sm font-semibold text-gray-700">Photos (optional)</label>
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/*"
+            multiple
+            class="text-sm text-gray-700"
+          />
+        </div>
+
+      </div>
+
+      <div id="photoPreviewContainer" class="flex flex-wrap gap-4 mb-6"></div>
+
+      <button id="addMachineBtn" type="button"
+        class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+               hover:bg-red-700 transition-colors">
+        Add Machine
+      </button>
+
+      <p id="uploadProgress" class="hidden text-sm text-gray-600 mt-4"></p>
+      <p id="successMsg"     class="hidden text-sm text-green-600 mt-4">Machine added successfully.</p>
+      <p id="errorMsg"       class="hidden text-sm text-red-500 mt-4"></p>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="machinesAdd.js"></script>
 
 </body>

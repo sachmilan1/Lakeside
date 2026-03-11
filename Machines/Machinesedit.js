@@ -115,6 +115,16 @@ saveBtn.addEventListener("click", async function () {
       }
     }
 
+    // ── Check if plate number is taken by a different machine ──
+    if (newPlateNumber !== machineData.plateNumber) {
+      const existingPlate = await getDocs(query(collection(db, "machines"), where("plateNumber", "==", newPlateNumber)));
+      if (!existingPlate.empty) {
+        showError("A machine with that plate number already exists.");
+        resetSaveBtn();
+        return;
+      }
+    }
+
     // ── Delete removed photos from Firebase Storage ──
     // Find which URLs were in the original data but are no longer in currentPhotoURLs
     // WHY delete from Storage too: If we only remove the URL from Firestore but leave
