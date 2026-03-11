@@ -5,66 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Delete Old Receipts - Lakeside Management Suite</title>
   <link rel="stylesheet" href="../styles/css/output.css">
-
 </head>
-<body class="h-screen overflow-hidden relative">
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <div class="blur-lg absolute inset-0 bg-cover bg-center"
-  style="background-image: url('../styles/images/newLanding.jpg');">
-  </div>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <!-- Dark overlay -->
-  <div class="absolute inset-0 bg-black/60"></div>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <div class="absolute flex z-10 inset-0">
-    <div id="sidebar-placeholder"></div>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="ReceiptsAll.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Receiptssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="Receiptsdelete.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Delete Old Records</a>
+    </div>
 
-    <div class="flex-1 flex flex-col pl-8 pr-8">
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
-      <div class="flex gap-4 border-b border-white pb-2">
-        <a href="receiptsAll.html" 
-           class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
-          See All
-        </a>
-        
-        <a href="receiptsSearch.html" 
-           class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
-          Search
-        </a>
-        
-        <a href="receiptsDelete.html" 
-           class="px-6 text-blue-300 hover:text-blue-200 transition text-base">
-          Delete Old Records
-        </a>
-      </div>
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Delete Old Receipts</h2>
 
-      <div class="flex gap-4 flex-1 overflow-y-auto p-8 text-white flex-col">
+      <div class="bg-white rounded-xl shadow p-6 max-w-xl space-y-5">
 
-        <h2 class="text-3xl">Delete Old Receipts</h2>
+        <p class="text-sm text-gray-600">
+          Select a cutoff date. All receipt weeks that started <strong>before</strong> this date
+          will be permanently deleted — including all photos from Firebase Storage.
+        </p>
 
-        <div>
-        <p class="text-blue-300">Select a cutoff date.</p> 
-        <p class="text-blue-300 mb-8">All receipt weeks that started <strong>before</strong> this date will be permanently deleted — including all photos from Firebase Storage.</p>
+        <div class="flex flex-col gap-1">
+          <label for="cutoffPicker" class="text-sm font-semibold text-gray-700">Delete all receipts before</label>
+          <input
+            type="date"
+            id="cutoffPicker"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500 w-64"
+          />
         </div>
 
-        <label for="cutoffPicker">Delete all receipts before</label>
-        <input class="w-80 px-4 py-2 rounded" type="date" id="cutoffPicker" />
-
-        <button class="w-40 text-center px-4 py-2 rounded bg-red-600 hover:bg-red-900 transition font-medium" id="previewBtn" type="button">Delete</button>
+        <button id="previewBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Delete
+        </button>
 
         <div id="previewContainer"></div>
 
-        <button id="deleteBtn" type="button" style="display:none;">Confirm Delete</button>
+        <button id="deleteBtn" type="button" style="display:none;"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-800 text-white
+                 hover:bg-red-900 transition-colors">
+          Confirm Delete
+        </button>
 
-        <p id="successMsg" style="display:none;"></p>
-        <p id="errorMsg"   style="display:none;"></p>
+        <p id="successMsg" style="display:none;" class="text-sm text-green-600"></p>
+        <p id="errorMsg"   style="display:none;" class="text-sm text-red-500"></p>
 
       </div>
-    </div>
 
-  </div>
+    </div><!-- end page content -->
+  </div><!-- end main content -->
 
-  <!-- The top script tag is for the sidebar html -->
   <script src="../sidebar.js"></script>
   <script type="module" src="Receiptsdelete.js"></script>
 
