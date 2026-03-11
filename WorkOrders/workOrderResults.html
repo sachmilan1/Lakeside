@@ -3,33 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Work Order Results</title>
+  <title>Work Order Results - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden relative">
 
-  <h2>Select a Work Order</h2>
-
-  <!-- Date buttons will be dynamically created here by JS -->
-  <div id="dateButtonsContainer"></div>
-
-  <!-- Work order details will appear here after clicking a date button -->
-  <div id="workOrderDetails" style="display:none;">
-    <hr />
-    <p><strong>Description:</strong> <span id="detailDescription"></span></p>
-    <p><strong>VIN:</strong> <span id="detailVin"></span></p>
-    <p><strong>Plate Number:</strong> <span id="detailPlateNumber"></span></p>
-    <p><strong>Date:</strong> <span id="detailDate"></span></p>
-    <p><strong>Location:</strong> <span id="detailLocation"></span></p>
-    <p><strong>KMs / Hours:</strong> <span id="detailKmsorHours"></span></p>
-    <p><strong>Problem:</strong> <span id="detailProblem"></span></p>
-    <p><strong>Repair:</strong> <span id="detailRepair"></span></p>
-    <p><strong>Completed By:</strong> <span id="detailCompletedBy"></span></p>
+  <!-- Background image -->
+  <div class="blur-lg absolute inset-0 bg-cover bg-center"
+       style="background-image: url('../styles/images/newLanding.jpg');">
   </div>
 
-  <a href="workOrderMain.html">Back to Search</a>
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
 
-  <a href="../LandingPage/mainPage.html">Home</a>
+  <!-- Main layout -->
+  <div class="absolute flex z-10 inset-0">
 
+    <!-- Sidebar -->
+    <div id="sidebar-placeholder"></div>
+
+    <!-- Content -->
+    <div class="flex-1 flex flex-col overflow-y-auto text-white p-8">
+
+      <!-- Table section -->
+      <div id="tableSection">
+        <h2 class="text-3xl font-bold mb-6">Work Order Results</h2>
+
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-white/10 text-white/70 uppercase text-xs tracking-widest">
+                <th class="px-6 py-4 text-left">Date</th>
+                <th class="px-6 py-4 text-left">KMs / Hrs</th>
+                <th class="px-6 py-4 text-left">Completed By</th>
+                <th class="px-6 py-4 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex items-center gap-4 mt-6">
+          <button id="prevBtn"
+            class="px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20 
+                   disabled:opacity-30 disabled:cursor-not-allowed transition"
+            type="button">← Previous</button>
+
+          <span id="pageLabel" class="text-white/60 text-sm"></span>
+
+          <button id="nextBtn"
+            class="px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20 
+                   disabled:opacity-30 disabled:cursor-not-allowed transition"
+            type="button">Next →</button>
+        </div>
+      </div>
+
+      <!-- Detail section -->
+      <div id="detailSection" class="hidden">
+
+        <button id="backBtn" type="button"
+          class="mb-6 px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+          ← Back to Results
+        </button>
+
+        <h2 class="text-3xl font-bold mb-6">Work Order Details</h2>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/10 
+                    rounded-2xl p-8 max-w-2xl space-y-4">
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Date</p>
+              <p id="detailDate" class="font-medium"></p>
+            </div>
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">KMs / Hours</p>
+              <p id="detailKmsorHours" class="font-medium"></p>
+            </div>
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Completed By</p>
+              <p id="detailCompletedBy" class="font-medium"></p>
+            </div>
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Location</p>
+              <p id="detailLocation" class="font-medium"></p>
+            </div>
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">VIN</p>
+              <p id="detailVin" class="font-medium"></p>
+            </div>
+            <div>
+              <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Plate Number</p>
+              <p id="detailPlateNumber" class="font-medium"></p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Description</p>
+            <p id="detailDescription" class="font-medium"></p>
+          </div>
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Problem</p>
+            <p id="detailProblem" class="font-medium"></p>
+          </div>
+          <div>
+            <p class="text-white/50 text-xs uppercase tracking-widest mb-1">Repair</p>
+            <p id="detailRepair" class="font-medium"></p>
+          </div>
+
+        </div>
+
+        
+
+      </div>
+      <a href="workOrderMain.html"
+           class="inline-block mt-6 text-blue-300 hover:text-blue-200 transition">
+          ← Search More
+        </a>
+    </div>
+    
+  </div>
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="workOrderResults.js"></script>
 
 </body>

@@ -3,24 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Inventory List</title>
+  <title>Inventory List - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden relative">
 
-  <h2 id="categoryHeading"></h2>
+  <!-- Background image -->
+  <div class="blur-lg absolute inset-0 bg-cover bg-center"
+       style="background-image: url('../styles/images/newLanding.jpg');">
+  </div>
 
-  <div id="inventoryContainer"></div>
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
 
-  <p id="errorMsg" style="display:none;">No items found for this category.</p>
+  <!-- Main layout -->
+  <div class="absolute flex z-10 inset-0">
 
-  <button id="prevBtn" type="button" disabled>Previous</button>
-  <span id="pageInfo">Page 1</span>
-  <button id="nextBtn" type="button">Next</button>
+    <!-- Sidebar -->
+    <div id="sidebar-placeholder"></div>
 
-  <br />
-  <a href="inventoryMain.html">Back</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+    <!-- Content -->
+    <div class="flex-1 flex flex-col overflow-y-auto text-white p-8">
 
+      <h2 id="categoryHeading" class="text-3xl font-bold mb-6"></h2>
+
+      <!-- Table -->
+      <div class="overflow-x-auto rounded-xl border border-white/10">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-white/10 text-white/70 uppercase text-xs tracking-widest">
+              <th class="px-6 py-4 text-left">Name</th>
+              <th class="px-6 py-4 text-left">Part Number</th>
+              <th class="px-6 py-4 text-left">In Stock</th>
+              <th class="px-6 py-4 text-left">Location</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryContainer"></tbody>
+        </table>
+      </div>
+
+      <!-- Error message -->
+      <p id="errorMsg" 
+         class="hidden mt-4 text-red-400 text-sm">
+        No items found for this category.
+      </p>
+
+      <!-- Pagination -->
+      <div class="flex items-center gap-4 mt-6">
+        <button id="prevBtn" type="button" disabled
+          class="px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20
+                 disabled:opacity-30 disabled:cursor-not-allowed transition">
+          ← Previous
+        </button>
+
+        <span id="pageInfo" class="text-white/60 text-sm">Page 1</span>
+
+        <button id="nextBtn" type="button"
+          class="px-5 py-2 rounded-lg bg-white/10 hover:bg-white/20
+                 disabled:opacity-30 disabled:cursor-not-allowed transition">
+          Next →
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex gap-6 mt-6 pt-6 border-t border-white/10">
+        <a href="inventoryMain.html" 
+           class="text-blue-300 hover:text-blue-200 transition">
+          ← Search More
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="inventoryList.js"></script>
 
 </body>

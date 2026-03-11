@@ -20,15 +20,15 @@ async function loadSidebar() {
   placeholder.querySelectorAll('.sidebar-btn').forEach(btn => {
   const href = btn.getAttribute('data-href');
   
-  console.log("URL:", window.location.href);
-  console.log("href after replace:", href.replace('../', ''));
+//   console.log("URL:", window.location.href);
+//   console.log("href after replace:", href.replace('../', ''));
   
   const folder = href.replace('../', '').split('/')[0];
     if (window.location.href.includes(folder)) {
-        console.log("red");
+        // console.log("red");
       btn.classList.add('bg-red-600', 'hover:bg-red-700');
     } else {
-        console.log("grey");
+        // console.log("grey");
       btn.classList.add('bg-gray-800/50', 'hover:bg-white/10');
     }
 

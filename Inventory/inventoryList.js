@@ -52,8 +52,7 @@ async function loadPage(startDoc) {
 
   // Clear previous results before loading new ones
   container.innerHTML = "";
-  errorMsg.style.display = "none";
-
+errorMsg.classList.add("hidden");
   try {
 
     // Build the query — startDoc is null on page 1 which means start from beginning
@@ -78,7 +77,7 @@ async function loadPage(startDoc) {
     const snapshot = await getDocs(q);
 
     if (snapshot.empty && currentPage === 1) {
-      errorMsg.style.display = "block";
+      errorMsg.classList.remove("hidden");
       prevBtn.disabled = true;
       nextBtn.disabled = true;
       return;
@@ -89,21 +88,20 @@ async function loadPage(startDoc) {
 
     // Build a div for each item
     snapshot.docs.forEach(function (doc) {
-      const item = doc.data();
+  const item = doc.data();
 
-      const div = document.createElement("div");
+  const row = document.createElement("tr");
+  row.className = "text-base border-t border-white/10 hover:bg-white/5 transition";
 
-      div.innerHTML = `
-        <p><strong>Name:</strong> ${item.name}</p>
-        <p><strong>Part Number:</strong> ${item.partNumber}</p>
-        <p><strong>In Stock:</strong> ${item.inStock}</p>
-        <p><strong>Location:</strong> ${item.location}</p>
-        <p><strong>Type:</strong> ${item.type}</p>
-        <hr />
-      `;
+  row.innerHTML = `
+    <td class="px-6 py-4">${item.name     || "—"}</td>
+    <td class="px-6 py-4">${item.partNumber || "—"}</td>
+    <td class="px-6 py-4">${item.inStock  || "—"}</td>
+    <td class="px-6 py-4">${item.location || "—"}</td>
+  `;
 
-      container.appendChild(div);
-    });
+  container.appendChild(row);
+});
 
     // Update page number display
     pageInfo.textContent = `Page ${currentPage}`;
@@ -122,6 +120,6 @@ async function loadPage(startDoc) {
   } catch (error) {
     console.error("Error loading inventory:", error);
     errorMsg.textContent = "Something went wrong. Please try again.";
-    errorMsg.style.display = "block";
+    errorMsg.classList.remove("hidden");
   }
 }

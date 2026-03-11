@@ -4,30 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Machine Info - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="min-h-screen bg-gray-100 flex">
 
-  <h2>Machine Info</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <!-- Machine details -->
-  <p><strong>Description:</strong>   <span id="detailDescription"></span></p>
-  <p><strong>VIN / Serial:</strong>  <span id="detailVin"></span></p>
-  <p><strong>Plate Number:</strong>  <span id="detailPlateNumber"></span></p>
-  <p><strong>Location:</strong>      <span id="detailLocation"></span></p>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <!-- Photos display below the info -->
-  <h3>Photos</h3>
-  <div id="photosContainer"></div>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="Machinesall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Machinessearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+      <a href="MachinesAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Add One</a>
+    </div>
 
-  <br />
-  <button id="editBtn"   type="button">Edit</button>
-  <button id="deleteBtn" type="button">Delete</button>
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
-  <p id="errorMsg" style="display:none;"></p>
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Machine Info</h2>
 
-  <a href="machinesSearch.html">Back to Search</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+      <!-- Machine details -->
+      <div class="bg-white rounded-xl shadow p-6 mb-6 space-y-3 max-w-xl">
+        <p class="text-sm text-gray-700">
+          <span class="font-semibold">Description:</span>
+          <span id="detailDescription" class="ml-2"></span>
+        </p>
+        <p class="text-sm text-gray-700">
+          <span class="font-semibold">VIN / Serial:</span>
+          <span id="detailVin" class="ml-2"></span>
+        </p>
+        <p class="text-sm text-gray-700">
+          <span class="font-semibold">Plate Number:</span>
+          <span id="detailPlateNumber" class="ml-2"></span>
+        </p>
+        <p class="text-sm text-gray-700">
+          <span class="font-semibold">Location:</span>
+          <span id="detailLocation" class="ml-2"></span>
+        </p>
+      </div>
 
+      <!-- Photos -->
+      <h3 class="text-lg font-semibold text-gray-800 mb-3">Photos</h3>
+      <div id="photosContainer" class="flex flex-wrap gap-4 mb-8"></div>
+
+      <!-- Actions -->
+      <div class="flex gap-3">
+        <button id="editBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                 hover:bg-red-700 transition-colors">
+          Edit
+        </button>
+        <button id="deleteBtn" type="button"
+          class="px-5 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700
+                 hover:bg-gray-300 transition-colors">
+          Delete
+        </button>
+      </div>
+
+      <p id="errorMsg" class="hidden text-red-500 mt-4"></p>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="machinesView.js"></script>
 
 </body>

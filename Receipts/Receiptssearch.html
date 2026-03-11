@@ -9,7 +9,7 @@
 <body class="h-screen overflow-hidden relative">
 
   <!-- Background Image -->
-  <div class="absolute inset-0 bg-cover bg-center"
+  <div class="blur-lg absolute inset-0 bg-cover bg-center"
        style="background-image: url('../styles/images/newLanding.jpg');">
   </div>
 
@@ -52,12 +52,14 @@
         <p class="text-blue-300 mb-8">How would you like to search?</p>
 
         <!-- Search Options Container - LIMITED WIDTH -->
-        <div class="space-y-8 max-w-md">
+        <div class="space-y-8 flex flex-col">
                               
 
           <!-- Search by User Name -->
-          <div>
+          <div class="flex">
+            <div class="flex-1">
             <h3 class="text-xl font-semibold mb-3">By User Name</h3>
+
             <div class="flex flex-col gap-3 items-start">
                                      
               <input 
@@ -71,7 +73,7 @@
               <button 
                 id="userNameBtn" 
                 type="button"
-                class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
+                class="w-40 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
                 Search by User
               </button>
               <p id="userNameError" class="text-red-400 hidden"></p>
@@ -79,7 +81,7 @@
           </div>
 
           <!-- Search by PO Number -->
-          <div>
+          <div class="flex-1">
             <h3 class="text-xl font-semibold mb-3">By PO Number</h3>
             <div class="flex flex-col gap-3 items-start">
                                       
@@ -94,11 +96,12 @@
               <button 
                 id="poNumberBtn" 
                 type="button"
-                class="px-6 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
+                class="w-40 px-6 py-3 bg-red-600 hover:bg-red-700 rounded transition font-medium text-white">
                 Search by PO
               </button>
               <p id="poNumberError" class="text-red-400 hidden"></p>
             </div>
+          </div>
           </div>
 
           <!-- Results Container -->

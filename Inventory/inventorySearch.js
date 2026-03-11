@@ -96,7 +96,7 @@ async function searchByPartNumber() {
 // ── Helpers ──
 function showError(element, message) {
   element.textContent = message;
-  element.style.display = "block";
+  element.classList.remove("hidden");
 }
 
 function resetButton(btn, label) {

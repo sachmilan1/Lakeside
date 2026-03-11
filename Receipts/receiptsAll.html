@@ -9,7 +9,7 @@
 </head>
 <body class="h-screen overflow-hidden relative">
 
-  <div class="absolute inset-0 bg-cover bg-center"
+  <div class="blur-lg absolute inset-0 bg-cover bg-center"
   style="background-image: url('../styles/images/newLanding.jpg');">
   </div>
 
@@ -45,8 +45,8 @@
 
         <label for="weekPicker">Select Week (pick any day in that week)</label>
         <div class="flex flex-col w-64 gap-2">
-          <input type="date" id="weekPicker" />
-          <button class="h-6 text-center px-4 py-2 mt-1 rounded bg-red-600 hover:bg-red-900 transition font-medium" id="loadBtn" type="button">Load Week</button>
+          <input class="w-80 px-4 py-2 rounded" type="date" id="weekPicker" />
+          <button class="w-40 text-center px-4 py-2 rounded bg-red-600 hover:bg-red-900 transition font-medium" id="loadBtn" type="button">Load Week</button>
         </div>
         <p id="weekLabel"></p>
 

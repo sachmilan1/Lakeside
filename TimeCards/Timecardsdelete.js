@@ -41,9 +41,14 @@ async function previewDelete() {
     // filter in JS. This is safe and cheap.
     const weeksRef  = collection(db, "timeCards");
     const snapshot  = await getDocs(weeksRef);
+    console.log(snapshot);
 
+    console.log("here");
     snapshot.docs.forEach(function (weekDoc) {
       const weekDate = new Date(weekDoc.id);
+
+      console.log(`week date->${weekDate}`);
+      console.log(`cut off date->${cutoffDate}`);
 
       // If the week started before the cutoff date, mark it for deletion
       if (weekDate < cutoffDate) {
@@ -52,6 +57,7 @@ async function previewDelete() {
     });
 
     if (weeksToDelete.length === 0) {
+      console.log("In week to delete if statement");
       previewContainer.innerHTML = "<p>No records found before that date.</p>";
       resetPreviewBtn();
       return;
@@ -131,5 +137,5 @@ function showError(message) {
 
 function resetPreviewBtn() {
   previewBtn.disabled    = false;
-  previewBtn.textContent = "Preview What Will Be Deleted";
+  previewBtn.textContent = "Delete";
 }

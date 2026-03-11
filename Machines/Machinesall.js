@@ -1,55 +1,114 @@
 import { db } from "../Services/FirebaseConfig.js";
-import { collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  collection, query, orderBy, limit, startAfter, getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-const container = document.getElementById("machinesContainer");
-const errorMsg  = document.getElementById("errorMsg");
+const PAGE_SIZE  = 10;
+const tableBody  = document.getElementById("machinesTableBody");
+const errorMsg   = document.getElementById("errorMsg");
+const prevBtn    = document.getElementById("prevBtn");
+const nextBtn    = document.getElementById("nextBtn");
 
-async function loadMachines() {
+// Stack of the first doc on each page visited.
+// cursorStack[0] = undefined  → page 1 (no startAfter)
+// cursorStack[1] = doc        → page 2 starts after cursorStack[1]
+// Going back pops the stack; going forward pushes the last doc of the current page.
+const cursorStack = [undefined];
+
+async function loadPage() {
+  tableBody.innerHTML = "";
+  errorMsg.classList.add("hidden");
+
   try {
+    const cursor = cursorStack[cursorStack.length - 1];
 
-    const q        = query(collection(db, "machines"), orderBy("description"));
+    const q = cursor
+      ? query(collection(db, "machines"), orderBy("description"), startAfter(cursor), limit(PAGE_SIZE))
+      : query(collection(db, "machines"), orderBy("description"), limit(PAGE_SIZE));
+
     const snapshot = await getDocs(q);
 
-    if (snapshot.empty) {
-      errorMsg.style.display = "block";
+    if (snapshot.empty && cursorStack.length === 1) {
+      errorMsg.classList.remove("hidden");
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
       return;
     }
 
     snapshot.docs.forEach(function (doc) {
       const machine = doc.data();
 
-      const div = document.createElement("div");
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-gray-50 transition-colors";
 
-      // Show first photo as thumbnail if any exist
-      // WHY check length > 0: photoURLs is always an array but could be empty
-      // if no photos were uploaded when the machine was added.
-      const photoHTML = machine.photoURLs && machine.photoURLs.length > 0
-        ? `<img src="${machine.photoURLs[0]}" width="100" alt="Machine photo" />`
-        : `<p>No photo</p>`;
-
-      div.innerHTML = `
-        ${photoHTML}
-        <p><strong>Description:</strong> ${machine.description}</p>
-        <p><strong>VIN / Serial:</strong> ${machine.vin}</p>
-        <p><strong>Plate Number:</strong> ${machine.plateNumber}</p>
-        <p><strong>Location:</strong> ${machine.location}</p>
+      tr.innerHTML = `
+        <td class="px-4 py-3 text-gray-700">${machine.plateNumber || "—"}</td>
+        <td class="px-4 py-3 text-gray-700">${machine.vin || "—"}</td>
+        <td class="px-4 py-3 text-gray-700">${machine.description || "—"}</td>
+        <td class="px-4 py-3 text-gray-700">${machine.location || "—"}</td>
+        <td class="px-4 py-3 text-center">
+          <button
+            class="view-btn bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+            data-id="${doc.id}"
+            data-machine='${JSON.stringify(machine)}'>
+            View
+          </button>
+        </td>
+        <td class="px-4 py-3 text-center">
+          <button
+            class="edit-btn bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+            data-id="${doc.id}"
+            data-machine='${JSON.stringify(machine)}'>
+            Edit
+          </button>
+        </td>
       `;
 
-      // Save doc ID and full data to sessionStorage then go to edit page
-      div.addEventListener("click", function () {
-        sessionStorage.setItem("viewMachineId",   doc.id);
-        sessionStorage.setItem("viewMachineData", JSON.stringify(machine));
-        window.location.href = "machinesView.html";
-      });
-
-      container.appendChild(div);
+      tableBody.appendChild(tr);
     });
+
+    // ── View buttons ──
+    tableBody.querySelectorAll(".view-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sessionStorage.setItem("viewMachineId",   btn.dataset.id);
+        sessionStorage.setItem("viewMachineData", btn.dataset.machine);
+        window.location.href = "Machinesview.html";
+      });
+    });
+
+    // ── Edit buttons ──
+    tableBody.querySelectorAll(".edit-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sessionStorage.setItem("editMachineId",   btn.dataset.id);
+        sessionStorage.setItem("editMachineData", btn.dataset.machine);
+        window.location.href = "Machinesedit.html";
+      });
+    });
+
+    // Previous is available whenever we're past page 1
+    prevBtn.disabled = cursorStack.length <= 1;
+
+    // Next is available only if a full page was returned
+    const lastDoc = snapshot.docs[snapshot.docs.length - 1];
+    nextBtn.disabled = snapshot.docs.length < PAGE_SIZE;
+
+    // Store the last doc so Next can use it as a startAfter cursor
+    nextBtn.onclick = function () {
+      cursorStack.push(lastDoc);
+      loadPage();
+    };
 
   } catch (error) {
     console.error(error);
     errorMsg.textContent = "Something went wrong. Please try again.";
-    errorMsg.style.display = "block";
+    errorMsg.classList.remove("hidden");
   }
 }
 
-loadMachines();
+prevBtn.addEventListener("click", function () {
+  // Pop the cursor we used to reach this page, go back to the previous one
+  cursorStack.pop();
+  loadPage();
+});
+
+loadPage();
