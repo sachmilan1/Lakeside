@@ -1,6 +1,9 @@
+import { checkSession } from "../auth.js";
 import { db, storage } from "../Services/FirebaseConfig.js";
 import { doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { ref, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+
+await checkSession();
 
 // ── Read from sessionStorage ──
 // We do NOT clean up here yet — if the user clicks Edit we pass the same

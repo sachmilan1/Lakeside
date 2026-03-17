@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── READ: open to everyone ───────────────────────────────────────────
+    // WHY: There is no Firebase Authentication in this app. The login page
+    // must query the users collection BEFORE any session exists to check a
+    // PIN. Locking reads would permanently break the login flow.
+    // This recursive wildcard covers every collection and subcollection.
+    match /{document=**} {
+      allow read: if true;
+    }
+
+    // ── WRITE RULES ──────────────────────────────────────────────────────
+    //
+    // ARCHITECTURAL LIMITATION — why we cannot fully verify userId in rules:
+    //
+    // The ideal rule would be:
+    //   allow write: if exists(/databases/$(database)/documents/users/$(data.userId));
+    //
+    // BUT the users collection uses AUTO-GENERATED document IDs. The PIN
+    // (userId) is stored as a FIELD called UserId inside the document, not
+    // as the document ID itself. Firestore security rules can only check
+    // existence by PATH — they cannot run queries like "find a document where
+    // field UserId == X". So exists() cannot verify userId cross-collection.
+    //
+    // TO FULLY ENFORCE THIS IN THE FUTURE: add a lookup collection:
+    //   userIds/{pin}  →  { exists: true }
+    // where the document ID IS the PIN. Then every write rule below can use:
+    //   exists(/databases/$(database)/documents/userIds/$(request.resource.data.userId))
+    //
+    // For now, each rule checks that the userId field is present and non-empty,
+    // which blocks writes with no userId while the app-level session guard
+    // (auth.js checkSession) handles the real authentication enforcement.
+
+    // ── users ────────────────────────────────────────────────────────────
+    // Written by the Users admin screen when adding or editing an employee.
+    match /users/{docId} {
+      allow write: if request.resource.data.UserId != null
+                   && request.resource.data.UserId != "";
+    }
+
+    // ── workOrders ───────────────────────────────────────────────────────
+    match /workOrders/{docId} {
+      allow write: if request.resource.data.userId != null
+                   && request.resource.data.userId != "";
+    }
+
+    // ── inventory ────────────────────────────────────────────────────────
+    match /inventory/{docId} {
+      allow write: if request.resource.data.userId != null
+                   && request.resource.data.userId != "";
+    }
+
+    // ── machines ─────────────────────────────────────────────────────────
+    match /machines/{docId} {
+      allow write: if request.resource.data.userId != null
+                   && request.resource.data.userId != "";
+    }
+
+    // ── timeCards ────────────────────────────────────────────────────────
+    // Structure: timeCards/{weekId}/cards/{userId}
+    // The week container doc (weekId level) only holds { weekStart } — allow it.
+    match /timeCards/{weekId} {
+      allow write: if true;
+
+      // Here userId IS the document path segment, not a field in the data.
+      // WHY we check it != null: belt-and-suspenders — the path variable is
+      // always a non-empty string in practice, but this documents the intent.
+      // FUTURE: replace with:
+      //   exists(/databases/$(database)/documents/userIds/$(userId))
+      // once the userIds lookup collection exists.
+      match /cards/{userId} {
+        allow write: if userId != null && userId != "";
+      }
+    }
+
+    // ── receipts ─────────────────────────────────────────────────────────
+    // Structure:
+    //   receipts/{weekId}             → container doc { weekStart }
+    //   receipts/{weekId}/batches/{batchId} → actual receipt batch
+    match /receipts/{weekId} {
+      // WHY allow write unconditionally: the week document only contains
+      // { weekStart } and has no userId. It is a structural container written
+      // with { merge: true } so that getDocs() on the weeks collection works —
+      // Firestore does not return subcollection-only parents in queries.
+      allow write: if true;
+
+      match /batches/{batchId} {
+        allow write: if request.resource.data.userId != null
+                     && request.resource.data.userId != "";
+      }
+    }
+
+  }
+}

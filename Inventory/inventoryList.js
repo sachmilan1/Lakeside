@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collection, query, where, orderBy, limit, startAfter, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const container  = document.getElementById("inventoryContainer");
 const heading    = document.getElementById("categoryHeading");

@@ -1,69 +1,90 @@
 import { db } from "../Services/FirebaseConfig.js";
-import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  collection, query, where, getDocs,
+  doc, updateDoc, Timestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { saveSession } from "../auth.js";
 
-const btn       = document.getElementById("getStartedBtn");
-const pinInput  = document.getElementById("pinInput");
-const errorMsg  = document.getElementById("errorMsg");
+const btn      = document.getElementById("getStartedBtn");
+const pinInput = document.getElementById("pinInput");
+const errorMsg = document.getElementById("errorMsg");
+
+const MAX_ATTEMPTS = 5;
+const LOCK_MINUTES = 15;
+const LOCK_MS      = LOCK_MINUTES * 60 * 1000;
 
 btn.addEventListener("click", handleLogin);
-
-pinInput.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") handleLogin();
-});
+pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleLogin(); });
 
 async function handleLogin() {
 
   const pin = pinInput.value.trim();
+  if (!pin) { showError("Please enter your PIN."); return; }
 
-  // --- Basic validation before even hitting the database ---
-  if (!pin) {
-    showError("Please enter your PIN.");
-    return;
-  }
-
-  // Disable button while we check — prevents user from clicking multiple times
-  // WHY: If 150 users are all clicking rapidly, without this you could fire
-  // dozens of duplicate database reads per second. Small thing, big impact at scale.
-  btn.disabled = true;
+  // Disable button while the Firestore query runs — prevents the user from
+  // firing duplicate requests by clicking rapidly.
+  btn.disabled    = true;
   btn.textContent = "Checking...";
 
   try {
 
-    // Query the "users" collection where UserId matches the entered PIN
-    // WHY a query instead of direct doc fetch: We don't know the Firestore
-    // document ID (the random string like "84pgsB6vs..."), we only know the
-    // UserId the user typed. So we search by field value instead.
-    const usersRef  = collection(db, "users");
-    const q         = query(usersRef, where("UserId", "==", pin));
-    const snapshot  = await getDocs(q);
+    // Query by the PIN field, not by document ID.
+    // WHY a query instead of a direct doc read: the Firestore document IDs in
+    // the users collection are auto-generated strings. We only know the PIN,
+    // so we search by the UserId field value instead.
+    const q        = query(collection(db, "users"), where("UserId", "==", pin));
+    const snapshot = await getDocs(q);
 
     if (snapshot.empty) {
-      // No user found with that PIN
-      showError("Incorrect PIN, please try again.");
+      // ── Unknown PIN — no matching user document ──
+      // WHY we cannot track this per-user: rate-limiting requires finding the
+      // user's document so we can increment failedAttempts on it. A wrong PIN
+      // returns no document, so there is nothing to write to. We show a generic
+      // error instead of "X attempts remaining" to avoid leaking whether a PIN
+      // is close to a real one.
+      showError("Invalid PIN. Please try again.");
       resetButton();
       return;
     }
 
-    // User exists — grab their data
     const userDoc  = snapshot.docs[0];
     const userData = userDoc.data();
+    const userRef  = doc(db, "users", userDoc.id);
 
-    // Store user info in sessionStorage so mainPage.html knows who is logged in
-    // WHY sessionStorage and not localStorage:
-    // sessionStorage clears automatically when the browser tab is closed.
-    // localStorage persists forever. For a management suite, you don't want
-    // someone to close the laptop, walk away, and have the next person open it
-    // already logged in as someone else. sessionStorage is safer for this use case.
-    sessionStorage.setItem("userId",      userData.UserId);
-    sessionStorage.setItem("userName",    userData.name);
-    sessionStorage.setItem("canEdit",     userData.canEdit);
-    sessionStorage.setItem("canSee",      userData.canSee);
+    // ── Server-side lock check ──
+    // WHY we check this even on a correct PIN: an admin can lock an account by
+    // writing a future timestamp to lockedUntil in Firestore (e.g. for a
+    // terminated employee or a security incident). This code respects that lock.
+    //
+    // This field ALSO supports a future login model (e.g. employee name + PIN)
+    // where a wrong PIN for a known user would increment failedAttempts until
+    // the account is locked automatically after MAX_ATTEMPTS.
+    const lockedUntil = userData.lockedUntil?.toDate?.() ?? null;
+    if (lockedUntil && lockedUntil > new Date()) {
+      const minsLeft = Math.ceil((lockedUntil - new Date()) / 60000);
+      showError(
+        `Account locked. Try again in ${minsLeft} minute${minsLeft !== 1 ? "s" : ""}.`
+      );
+      resetButton();
+      return;
+    }
 
-    // Redirect to main page
-    window.location.href = "mainPage.html";
+    // ── Successful login — clean up any stale lock state ──
+    // WHY we reset even on success: if lockedUntil expired naturally and the user
+    // is now logging in again, clear the stale values so the document stays tidy
+    // and a future manual lock starts from a clean slate.
+    await updateDoc(userRef, {
+      failedAttempts: 0,
+      lockedUntil:    null,
+    });
+
+    // Persist the session and redirect to the main dashboard.
+    // saveSession() also writes verifiedAt so protected pages can skip
+    // Firestore reads for the next 8 hours.
+    saveSession(userData.UserId, userData.name, userData.canEdit, userData.canSee);
+    window.location.href = "LandingPage/mainPage.html";
 
   } catch (error) {
-    // Something went wrong with the database call (network issue, rules, etc.)
     console.error("Login error:", error);
     showError("Something went wrong. Please try again.");
     resetButton();
@@ -72,15 +93,13 @@ async function handleLogin() {
 
 function showError(message) {
   errorMsg.textContent = message;
-  errorMsg.classList.remove('hidden');
-  console.log("errorMsg classes:", errorMsg.className); // ADD THIS
-  console.log("errorMsg display:", window.getComputedStyle(errorMsg).display); // ADD THIS
+  errorMsg.classList.remove("hidden");
 }
 
 function resetButton() {
-  btn.disabled = false;
+  btn.disabled    = false;
   btn.textContent = "Get Started";
-  pinInput.value = '';        // clear the PIN field after wrong attempt
-  pinInput.focus();           // put cursor back in input
-  errorMsg.classList.add('hidden');
+  pinInput.value  = "";
+  pinInput.focus();
+  errorMsg.classList.add("hidden");
 }

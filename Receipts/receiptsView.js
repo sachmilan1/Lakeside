@@ -1,3 +1,5 @@
+if (!sessionStorage.getItem("userId")) { window.location.replace("/index.html"); }
+
 const detailPo        = document.getElementById("detailPo");
 const detailUser      = document.getElementById("detailUser");
 const detailWeek      = document.getElementById("detailWeek");

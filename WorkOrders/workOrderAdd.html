@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Write Work Order - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
+</head>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
+
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
+
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="workOrderAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Write a Work Order</a>
+      <a href="workOrderSearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search a Work Order</a>
+    </div>
+
+    <!-- Page content -->
+    <div class="px-8 py-10">
+
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Write a Work Order</h2>
+
+      <div class="bg-white rounded-xl shadow p-6 mb-6 max-w-xl space-y-5">
+
+        <div class="flex flex-col gap-1">
+          <label for="dateInput" class="text-sm font-semibold text-gray-700">Date</label>
+          <input
+            type="date"
+            id="dateInput"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="vinInput" class="text-sm font-semibold text-gray-700">VIN</label>
+          <input
+            type="text"
+            id="vinInput"
+            placeholder="Enter VIN"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="plateNumberInput" class="text-sm font-semibold text-gray-700">Plate Number</label>
+          <input
+            type="text"
+            id="plateNumberInput"
+            placeholder="Enter Plate Number"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="kmsorHoursInput" class="text-sm font-semibold text-gray-700">KMs / Hours</label>
+          <input
+            type="text"
+            id="kmsorHoursInput"
+            placeholder="Enter KMs or Hours"
+            autocomplete="off"
+            inputmode="numeric"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="completedByInput" class="text-sm font-semibold text-gray-700">Completed By</label>
+          <input
+            type="text"
+            id="completedByInput"
+            placeholder="Enter Name"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="locationInput" class="text-sm font-semibold text-gray-700">Location</label>
+          <input
+            type="text"
+            id="locationInput"
+            placeholder="Enter Location"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="descriptionInput" class="text-sm font-semibold text-gray-700">Description</label>
+          <input
+            type="text"
+            id="descriptionInput"
+            placeholder="Enter Description"
+            autocomplete="off"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="problemInput" class="text-sm font-semibold text-gray-700">Problem</label>
+          <textarea
+            id="problemInput"
+            placeholder="Describe the problem in detail"
+            autocomplete="off"
+            rows="5"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500 resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="repairInput" class="text-sm font-semibold text-gray-700">Repair</label>
+          <textarea
+            id="repairInput"
+            placeholder="Describe the repair performed"
+            autocomplete="off"
+            rows="5"
+            class="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500 resize-y"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <button id="submitBtn" type="button"
+        class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+               hover:bg-red-700 transition-colors">
+        Submit Work Order
+      </button>
+
+      <p id="successMsg" class="hidden text-sm text-green-600 mt-4">Work order submitted successfully.</p>
+      <p id="errorMsg"   class="hidden text-sm text-red-500 mt-4"></p>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
+  <script type="module" src="workOrderAdd.js"></script>
+
+</body>
+</html>

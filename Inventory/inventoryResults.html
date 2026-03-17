@@ -3,19 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Inventory Results</title>
+  <title>Inventory Results - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
 </head>
-<body>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <h2>Search Results</h2>
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
-  <div id="resultsContainer"></div>
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <p id="errorMsg" style="display:none;">No items found.</p>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="inventoryMain.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Inventory</a>
+      <a href="inventorySearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search</a>
+    </div>
 
-  <a href="inventorySearch.html">Back to Search</a>
-  <a href="../LandingPage/mainPage.html">Home</a>
+    <!-- Page content -->
+    <div class="px-8 py-10">
 
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Search Results</h2>
+
+      <p id="errorMsg" class="hidden text-sm text-red-500 mb-4">No items found.</p>
+
+      <div id="resultsContainer" class="space-y-4">
+        <!-- Results injected by JS -->
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
   <script type="module" src="inventoryResults.js"></script>
 
 </body>

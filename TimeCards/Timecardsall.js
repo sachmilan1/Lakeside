@@ -1,20 +1,48 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-const weekPicker          = document.getElementById("weekPicker");
-const loadBtn             = document.getElementById("loadBtn");
-const userButtonsContainer = document.getElementById("userButtonsContainer");
-const cardContainer       = document.getElementById("cardContainer");
-const weekLabel           = document.getElementById("weekLabel");
-const errorMsg            = document.getElementById("errorMsg");
+await checkSession();
 
-// Default date picker to today
+const PAGE_SIZE    = 10;
+
+const weekPicker   = document.getElementById("weekPicker");
+const loadBtn      = document.getElementById("loadBtn");
+const weekLabel    = document.getElementById("weekLabel");
+const errorMsg     = document.getElementById("errorMsg");
+const tableSection = document.getElementById("tableSection");
+const tableBody    = document.getElementById("cardsTableBody");
+const prevBtn      = document.getElementById("prevBtn");
+const nextBtn      = document.getElementById("nextBtn");
+
+let allCards    = [];  // [{ id, data }, ...]
+let currentPage = 0;
+
 weekPicker.value = toISODate(new Date());
 
+// ── Restore state if the user navigated back from the view page ──
+const savedWeek  = sessionStorage.getItem("tcWeekISO");
+const savedCards = sessionStorage.getItem("tcAllCards");
+const savedPage  = sessionStorage.getItem("tcCurrentPage");
+
+if (savedWeek && savedCards) {
+  allCards    = JSON.parse(savedCards);
+  currentPage = savedPage ? parseInt(savedPage, 10) : 0;
+  weekPicker.value = savedWeek;
+
+  const monday    = mondayOfWeek(new Date(savedWeek + "T00:00:00"));
+  const sundayISO = toISODate(new Date(monday.getTime() + 6 * 24 * 60 * 60 * 1000));
+  weekLabel.textContent = `Week: ${savedWeek} to ${sundayISO}`;
+
+  renderPage();
+  tableSection.classList.remove("hidden");
+}
+
 loadBtn.addEventListener("click", loadWeek);
+prevBtn.addEventListener("click", function () { currentPage--; savePage(); renderPage(); });
+nextBtn.addEventListener("click", function () { currentPage++; savePage(); renderPage(); });
 
 async function loadWeek() {
-
   if (!weekPicker.value) { showError("Please select a date."); return; }
 
   // WHY T00:00:00: Without it, "2026-02-16" is parsed as UTC midnight.
@@ -27,119 +55,88 @@ async function loadWeek() {
 
   weekLabel.textContent = `Week: ${mondayISO} to ${sundayISO}`;
 
-  // Clear everything from previous load
-  userButtonsContainer.innerHTML = "";
-  cardContainer.innerHTML        = "";
-  cardContainer.style.display    = "none";
-  errorMsg.style.display         = "none";
-
+  hideError();
+  tableSection.classList.add("hidden");
   loadBtn.disabled    = true;
   loadBtn.textContent = "Loading...";
 
   try {
-
-    const cardsRef = collection(db, "timeCards", mondayISO, "cards");
-    const snapshot = await getDocs(cardsRef);
+    const snapshot = await getDocs(collection(db, "timeCards", mondayISO, "cards"));
 
     if (snapshot.empty) {
       showError("No time cards found for this week.");
-      resetButton();
+      loadBtn.disabled    = false;
+      loadBtn.textContent = "Load Week";
       return;
     }
 
-    // ── Build one button per user ──
-    // Each button shows the employee name and userId as its label.
-    // When clicked it calls showCard() passing that user's full data.
-    // This is the same pattern as the work order date buttons —
-    // show a list first, reveal details on click.
-    snapshot.docs.forEach(function (doc) {
-      const card = doc.data();
+    // Sort alphabetically by employee name
+    allCards = snapshot.docs
+      .map(doc => ({ id: doc.id, data: doc.data() }))
+      .sort((a, b) => (a.data.employeeName || "").localeCompare(b.data.employeeName || ""));
 
-      const btn = document.createElement("button");
-      btn.type = "button";
+    currentPage = 0;
 
-      // Show name if available, fall back to userId if name not filled in yet
-      const displayName = card.employeeName
-        ? `${card.employeeName} (${doc.id})`
-        : `User ID: ${doc.id}`;
+    // Persist to sessionStorage so back-navigation restores the list
+    sessionStorage.setItem("tcWeekISO",     mondayISO);
+    sessionStorage.setItem("tcAllCards",    JSON.stringify(allCards));
+    sessionStorage.setItem("tcCurrentPage", "0");
 
-      btn.textContent = displayName;
-
-      btn.addEventListener("click", function () {
-        showCard(card, doc.id);
-      });
-
-      userButtonsContainer.appendChild(btn);
-    });
-
-    resetButton();
+    renderPage();
+    tableSection.classList.remove("hidden");
 
   } catch (error) {
     console.error(error);
     showError("Something went wrong. Please try again.");
-    resetButton();
   }
+
+  loadBtn.disabled    = false;
+  loadBtn.textContent = "Load Week";
 }
 
-function showCard(card, userId) {
+function renderPage() {
+  tableBody.innerHTML = "";
 
-  // Build the days rows
-  const daysHTML = (card.days || []).map(function (day) {
-    return `
-      <tr>
-        <td>${day.label}</td>
-        <td>${day.date}</td>
-        <td>${day.clockIn       || "--"}</td>
-        <td>${day.clockOut      || "--"}</td>
-        <td>${day.breakMinutes  || 0} min</td>
-        <td>${day.floatHours    || 0} h</td>
-        <td>${day.jobNumber     || "--"}</td>
-        <td>${day.totalHours    || 0} h</td>
-      </tr>
+  const start = currentPage * PAGE_SIZE;
+  const page  = allCards.slice(start, start + PAGE_SIZE);
+
+  page.forEach(function (entry) {
+    const displayName = entry.data.employeeName || entry.id;
+
+    const tr = document.createElement("tr");
+    tr.className = "hover:bg-gray-50 transition-colors";
+
+    tr.innerHTML = `
+      <td class="px-4 py-3 text-gray-700">${displayName}</td>
+      <td class="px-4 py-3 text-center">
+        <button class="view-btn bg-red-600 hover:bg-red-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors">
+          View
+        </button>
+      </td>
     `;
-  }).join("");
 
-  // Populate the card container with this user's data
-  cardContainer.innerHTML = `
-    <hr />
-    <p><strong>User ID:</strong> ${userId}</p>
-    <p><strong>Employee Name:</strong> ${card.employeeName  || "N/A"}</p>
-    <p><strong>Week Start:</strong>    ${card.weekStart}</p>
-    <p><strong>Weekly Total:</strong>  ${card.weeklyTotal   || 0} hours</p>
-    <p><strong>Union Dues:</strong>    $${card.unionDues    || 0}</p>
-    <p><strong>Notes:</strong>         ${card.notes         || "None"}</p>
-    <table border="1" cellpadding="6">
-      <thead>
-        <tr>
-          <th>Day</th>
-          <th>Date</th>
-          <th>Clock In</th>
-          <th>Clock Out</th>
-          <th>Break</th>
-          <th>Float</th>
-          <th>Job #</th>
-          <th>Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${daysHTML}
-      </tbody>
-    </table>
-  `;
+    tr.querySelector(".view-btn").addEventListener("click", function () {
+      // Card data is already in sessionStorage (tcAllCards), just store which user to display
+      sessionStorage.setItem("viewCardUserId", entry.id);
+      window.location.href = "TimecardsView.html";
+    });
 
-  // Reveal the card section
-  cardContainer.style.display = "block";
+    tableBody.appendChild(tr);
+  });
 
-  // Scroll down to the card so the user doesn't have to manually scroll
-  cardContainer.scrollIntoView({ behavior: "smooth" });
+  prevBtn.disabled = currentPage === 0;
+  nextBtn.disabled = start + PAGE_SIZE >= allCards.length;
+}
+
+function savePage() {
+  sessionStorage.setItem("tcCurrentPage", String(currentPage));
 }
 
 // ── Date helpers ──
 function mondayOfWeek(date) {
-  const d    = new Date(date);
-  const day  = d.getDay();
-  const diff = (day === 0 ? -6 : 1) - day;
-  d.setDate(d.getDate() + diff);
+  const d   = new Date(date);
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1) - day);
   d.setHours(0, 0, 0, 0);
   return d;
 }
@@ -150,11 +147,11 @@ function toISODate(d) {
 }
 
 function showError(message) {
-  errorMsg.textContent   = message;
-  errorMsg.style.display = "block";
+  errorMsg.textContent = message;
+  errorMsg.classList.remove("hidden");
 }
 
-function resetButton() {
-  loadBtn.disabled    = false;
-  loadBtn.textContent = "Load Week";
+function hideError() {
+  errorMsg.textContent = "";
+  errorMsg.classList.add("hidden");
 }

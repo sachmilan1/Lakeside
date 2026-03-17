@@ -1,6 +1,9 @@
+import { checkSession } from "../auth.js";
 import { db, storage } from "../Services/FirebaseConfig.js";
 import { doc, updateDoc, deleteDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+
+await checkSession();
 
 // ── Read from sessionStorage and clean up immediately ──
 const docId      = sessionStorage.getItem("editMachineId");

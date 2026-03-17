@@ -1,6 +1,9 @@
+import { checkSession } from "../auth.js";
 import { db, storage } from "../Services/FirebaseConfig.js";
 import { collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 import { ref, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+
+await checkSession();
 
 const cutoffPicker     = document.getElementById("cutoffPicker");
 const previewBtn       = document.getElementById("previewBtn");

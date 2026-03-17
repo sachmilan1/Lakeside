@@ -1,3 +1,5 @@
+if (!sessionStorage.getItem("userId")) { window.location.replace("/index.html"); }
+
 const results   = JSON.parse(sessionStorage.getItem("inventoryResults"));
 const container = document.getElementById("resultsContainer");
 const errorMsg  = document.getElementById("errorMsg");

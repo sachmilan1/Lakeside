@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const addUserBtn  = document.getElementById("addUserBtn");
 const successMsg  = document.getElementById("successMsg");

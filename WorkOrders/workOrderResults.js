@@ -1,3 +1,5 @@
+if (!sessionStorage.getItem("userId")) { window.location.replace("/index.html"); }
+
 const results = JSON.parse(sessionStorage.getItem("workOrderResults"));
 
 // If no results, send back

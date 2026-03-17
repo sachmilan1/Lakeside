@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collectionGroup, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const resultsContainer = document.getElementById("resultsContainer");
 

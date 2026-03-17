@@ -5,57 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>All Time Cards</title>
   <link rel="stylesheet" href="../styles/css/output.css">
-
 </head>
-<body class="h-screen overflow-hidden relative">
+<body class="h-screen overflow-hidden bg-gray-100 flex">
 
-  <div class="blur-lg absolute inset-0 bg-cover bg-center"
-      style="background-image: url('../styles/images/newLanding.jpg');">
-  </div>
-  <!-- for picture -->
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
 
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
 
-  <!-- Dark Overlay -->
-  <div class="absolute inset-0 bg-black/60">
-  </div>
-
-  <div class="absolute flex z-10 inset-0">
-
-    <div id="sidebar-placeholder"></div>
-
-    <div class="flex-1 flex flex-col pl-8 pr-8">
-
-      <div class="flex gap-4 border-b border-white pb-2">
-        <a class="px-6 text-blue-300 hover:text-blue-200 transition text-base" href="timeCardsAll.html">See All</a>
-        <a class="px-6 text-blue-300 hover:text-blue-200 transition text-base" href="timeCardsSearch.html">Search by User</a>
-        <a class="px-6 text-blue-300 hover:text-blue-200 transition text-base" href="timeCardsDelete.html">Delete Old Records</a>      
-      </div>
-      
-
-      <div class="flex gap-4 flex-1 overflow-y-auto p-8 text-white flex-col">
-        <h2 class="text-3xl">All Time Cards</h2>
-
-        <label for="weekPicker">Select Week (pick any day in that week)</label>
-        <input class="text-gray-900 w-80 px-4 py-2 rounded" type="date" id="weekPicker" />
-        <button class="w-40 text-center px-4 py-2 rounded bg-red-600 hover:bg-red-900 transition font-medium" id="loadBtn" type="button">Load Week</button>
-
-        <p id="weekLabel"></p>
-
-        <!-- Step 1 — user buttons appear here -->
-        <div id="userButtonsContainer"></div>
-
-        <!-- Step 2 — selected user's time card appears here -->
-        <div id="cardContainer" style="display:none;"></div>
-
-        <p id="errorMsg" style="display:none;"></p>
-
-      </div>
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="Timecardsall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Timecardssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search by User</a>
+      <a href="Timecardsdelete.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Delete Old Records</a>
     </div>
-  </div>
 
-  <!-- The top script tag is for the sidebar html -->
+    <!-- Page content -->
+    <div class="px-8 py-10">
+
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">All Time Cards</h2>
+
+      <!-- Week picker -->
+      <div class="flex flex-col gap-3 mb-6">
+        <label class="text-sm font-medium text-gray-700" for="weekPicker">
+          Select Week (pick any day in that week)
+        </label>
+        <input
+          class="text-gray-900 w-80 px-4 py-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-400"
+          type="date" id="weekPicker" />
+        <button
+          class="w-40 text-center px-4 py-2 rounded bg-red-600 hover:bg-red-700 transition font-medium text-white"
+          id="loadBtn" type="button">
+          Load Week
+        </button>
+        <p id="weekLabel" class="text-sm text-gray-600"></p>
+      </div>
+
+      <!-- Error message -->
+      <p id="errorMsg" class="hidden text-red-500 mb-4"></p>
+
+      <!-- Table (hidden until a week is loaded) -->
+      <div id="tableSection" class="hidden">
+        <div class="overflow-x-auto rounded-xl shadow">
+          <table class="min-w-full bg-white text-sm">
+            <thead class="bg-red-600 text-white">
+              <tr>
+                <th class="px-4 py-3 text-left font-semibold">User Name</th>
+                <th class="px-4 py-3 text-center font-semibold">View</th>
+              </tr>
+            </thead>
+            <tbody id="cardsTableBody" class="divide-y divide-gray-200">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+          <button id="prevBtn" disabled
+            class="px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700
+                   hover:bg-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            &larr; Previous
+          </button>
+          <button id="nextBtn" disabled
+            class="px-4 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                   hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
   <script src="../sidebar.js"></script>
-  <script type="module" src="timeCardsAll.js"></script>
+  <script type="module" src="Timecardsall.js"></script>
 
 </body>
 </html>

@@ -7,7 +7,7 @@ async function loadSidebar() {
   // Pages in subfolders need '../sidebar.html'
   // Pages in root need './sidebar.html'
   const depth = window.location.pathname.split('/').length;
-  const path = depth > 3 ? '../sidebar.html' : './sidebar.html';
+  const path = depth > 2 ? '../sidebar.html' : './sidebar.html';
 
   // Fetch the sidebar HTML file
   const response = await fetch(path);
@@ -37,6 +37,16 @@ async function loadSidebar() {
       window.location.href = href;
     });
   });
+
+  // ── Logout button ──
+  const logoutBtn = placeholder.querySelector('#logoutBtn');
+  if (logoutBtn) {
+    const landingPage = depth > 2 ? '../index.html' : './index.html';
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.clear();
+      window.location.href = landingPage;
+    });
+  }
 }
 
 loadSidebar();

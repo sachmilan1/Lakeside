@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const userIdInput  = document.getElementById("userIdInput");
 const weekPicker   = document.getElementById("weekPicker");

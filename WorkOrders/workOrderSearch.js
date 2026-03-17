@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 // ── Search by VIN ──
 const vinSearchBtn = document.getElementById("vinSearchBtn");

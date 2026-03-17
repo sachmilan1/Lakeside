@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Work Orders - Lakeside Management Suite</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
+</head>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
+
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
+
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="workOrderAdd.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Write a Work Order</a>
+      <a href="workOrderSearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search a Work Order</a>
+    </div>
+
+    <!-- Page content -->
+    <div class="px-8 py-10">
+
+      <h2 class="text-3xl font-bold text-gray-800 mb-6">Search Work Orders</h2>
+
+      <div class="flex gap-6 flex-wrap">
+
+        <!-- By VIN -->
+        <div class="bg-white rounded-xl shadow p-6 max-w-xs space-y-3">
+          <h3 class="text-lg font-semibold text-gray-800">By VIN</h3>
+          <input
+            type="text"
+            id="vinInput"
+            placeholder="Enter VIN"
+            autocomplete="off"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+          <button id="vinSearchBtn" type="button"
+            class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                   hover:bg-red-700 transition-colors">
+            Search
+          </button>
+          <p id="vinError" class="hidden text-sm text-red-500"></p>
+        </div>
+
+        <!-- By Plate Number -->
+        <div class="bg-white rounded-xl shadow p-6 max-w-xs space-y-3">
+          <h3 class="text-lg font-semibold text-gray-800">By Plate Number</h3>
+          <input
+            type="text"
+            id="plateInput"
+            placeholder="Enter Plate Number"
+            autocomplete="off"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-800
+                   focus:outline-none focus:border-red-500"
+          />
+          <button id="plateSearchBtn" type="button"
+            class="px-5 py-2 text-sm font-medium rounded-lg bg-red-600 text-white
+                   hover:bg-red-700 transition-colors">
+            Search
+          </button>
+          <p id="plateError" class="hidden text-sm text-red-500"></p>
+        </div>
+
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
+  <script type="module" src="workOrderSearch.js"></script>
+
+</body>
+</html>

@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 // ── Search by VIN / Serial Number ──
 const vinSearchBtn = document.getElementById("vinSearchBtn");
@@ -71,7 +74,7 @@ async function searchByPlate() {
 
     sessionStorage.setItem("viewMachineId",   snapshot.docs[0].id);
     sessionStorage.setItem("viewMachineData", JSON.stringify(snapshot.docs[0].data()));
-    window.location.href = "machinesView.html";
+    window.location.href = "Machinesview.html";
 
   } catch (error) {
     console.error(error);

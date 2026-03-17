@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Time Card</title>
+  <link rel="stylesheet" href="../styles/css/output.css">
+</head>
+<body class="h-screen overflow-hidden bg-gray-100 flex">
+
+  <!-- Sidebar -->
+  <div id="sidebar-placeholder"></div>
+
+  <!-- Main content -->
+  <div class="flex-1 flex flex-col overflow-y-auto">
+
+    <!-- Top nav -->
+    <div class="border-b border-gray-300 px-8 py-3 flex gap-8 bg-white">
+      <a href="Timecardsall.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">See All</a>
+      <a href="Timecardssearch.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Search by User</a>
+      <a href="Timecardsdelete.html"
+         class="text-sm font-medium text-blue-600 hover:text-blue-800">Delete Old Records</a>
+    </div>
+
+    <!-- Page content -->
+    <div class="px-8 py-10">
+
+      <div class="mb-6">
+        <button onclick="history.back()"
+          class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+          &larr; Back
+        </button>
+      </div>
+
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">Time Card</h2>
+      <p id="cardMeta" class="text-gray-500 text-sm mb-6"></p>
+
+      <!-- Summary card -->
+      <div class="bg-white rounded-xl shadow p-6 mb-8 grid grid-cols-2 gap-4 max-w-xl">
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">Employee</p>
+          <p id="metaName" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">User ID</p>
+          <p id="metaUserId" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">Week Start</p>
+          <p id="metaWeekStart" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">Weekly Total</p>
+          <p id="metaWeeklyTotal" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">Union Dues</p>
+          <p id="metaUnionDues" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 uppercase font-semibold">Notes</p>
+          <p id="metaNotes" class="text-gray-800 font-medium mt-1">—</p>
+        </div>
+      </div>
+
+      <!-- Days table -->
+      <div class="overflow-x-auto rounded-xl shadow">
+        <table class="min-w-full bg-white text-sm">
+          <thead class="bg-red-600 text-white">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold">Day</th>
+              <th class="px-4 py-3 text-left font-semibold">Date</th>
+              <th class="px-4 py-3 text-left font-semibold">Clock In</th>
+              <th class="px-4 py-3 text-left font-semibold">Clock Out</th>
+              <th class="px-4 py-3 text-left font-semibold">Break</th>
+              <th class="px-4 py-3 text-left font-semibold">Float</th>
+              <th class="px-4 py-3 text-left font-semibold">Job #</th>
+              <th class="px-4 py-3 text-left font-semibold">Total</th>
+            </tr>
+          </thead>
+          <tbody id="daysTableBody" class="divide-y divide-gray-200">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- end page content -->
+  </div><!-- end main content -->
+
+  <script src="../sidebar.js"></script>
+  <script type="module" src="TimecardsView.js"></script>
+
+</body>
+</html>

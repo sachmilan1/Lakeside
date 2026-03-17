@@ -1,7 +1,10 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import {
   collection, query, orderBy, limit, startAfter, getDocs
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const PAGE_SIZE   = 10;
 const tableBody   = document.getElementById("usersTableBody");

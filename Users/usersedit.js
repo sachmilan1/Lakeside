@@ -1,5 +1,8 @@
+import { checkSession } from "../auth.js";
 import { db } from "../Services/FirebaseConfig.js";
 import { doc, updateDoc, deleteDoc, query, collection, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+await checkSession();
 
 const docId    = sessionStorage.getItem("editUserId");
 const userData = JSON.parse(sessionStorage.getItem("editUserData"));
